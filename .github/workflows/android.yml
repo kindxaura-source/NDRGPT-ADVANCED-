@@ -33,9 +33,9 @@ jobs:
           html = p.read_text(encoding="utf-8")
           if "<html" not in html.lower():
               raise SystemExit("NDRGPT site did not return an HTML document")
-          html, n1 = re.subn(r'const\\s+GEMINI_API_KEYS\\s*=\\s*\\[[\\s\\S]*?\\];', 'const GEMINI_API_KEYS = [];', html, count=1)
-          html, n2 = re.subn(r'const\\s+NEWSDATA_API_KEY\\s*=\\s*["\\'][^"\\']*["\\']\\s*;', 'const NEWSDATA_API_KEY = "";', html, count=1)
-          if re.search(r'const\\s+GEMINI_API_KEYS\\s*=\\s*\\[\\s*["\\']', html):
+          html, n1 = re.subn(r'const\s+GEMINI_API_KEYS\s*=\s*\[[\s\S]*?\];', 'const GEMINI_API_KEYS = [];', html, count=1)
+          html, n2 = re.subn(r"""const\s+NEWSDATA_API_KEY\s*=\s*["'][^"']*["']\s*;""", 'const NEWSDATA_API_KEY = "";', html, count=1)
+          if re.search(r'const\s+GEMINI_API_KEYS\s*=\s*\[\s*["\']', html) or re.search(r'"AQ\.', html):
               raise SystemExit("A hard-coded Gemini key remains in the bundled page")
           p.write_text(html, encoding="utf-8")
           print(f"Bundled NDRGPT HTML ({p.stat().st_size} bytes); Gemini keys removed={n1}, NewsData key removed={n2}")
