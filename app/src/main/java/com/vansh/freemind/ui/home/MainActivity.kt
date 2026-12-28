@@ -215,7 +215,7 @@ class MainActivity : AppCompatActivity() {
                     selectTab(TAB_HOME)
                 } else {
                     // Preserve Android's normal root behavior (return to launcher) only
-                    // after the user is already on FreeMind AI Home.
+                    // after the user is already on NDRGPT Home.
                     isEnabled = false
                     onBackPressedDispatcher.onBackPressed()
                     isEnabled = true
@@ -411,7 +411,7 @@ class MainActivity : AppCompatActivity() {
     private fun showBatteryPermissionDialog() {
         MaterialAlertDialogBuilder(this)
             .setTitle("Unrestricted Battery Required")
-            .setMessage("FreeMind requires Unrestricted Battery access so it can stay active in the background and respond to wake words.\n\nPlease allow it or open Settings.")
+            .setMessage("NDRGPT requires Unrestricted Battery access so it can stay active in the background and respond to wake words.\n\nPlease allow it or open Settings.")
             .setPositiveButton("ALLOW") { _, _ ->
                 PermissionHelper.requestBatteryOptimization(this)
             }
