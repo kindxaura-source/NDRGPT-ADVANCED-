@@ -49,9 +49,9 @@ class NDRGPTChatActivity : AppCompatActivity() {
 
                 override fun shouldOverrideUrlLoading(
                     view: WebView?,
-                    request: WebResourceRequest?
+                    request: WebResourceRequest
                 ): Boolean {
-                    val url = request?.url ?: return true
+                    val url = request.url
                     return url.host != "appassets.androidplatform.net" &&
                         url.scheme != "https" && url.scheme != "http"
                 }
