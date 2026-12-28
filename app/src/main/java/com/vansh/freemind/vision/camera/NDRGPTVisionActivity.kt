@@ -32,7 +32,7 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 
 /** Camera Vision: on-device OCR, object, face, scene-label and QR/barcode analysis. */
-@OptIn(ExperimentalGetImage::class)
+@ExperimentalGetImage
 class NDRGPTVisionActivity : AppCompatActivity() {
     private lateinit var preview: PreviewView
     private lateinit var result: TextView
