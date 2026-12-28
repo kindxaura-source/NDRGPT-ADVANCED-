@@ -298,7 +298,7 @@ class HomeFragment : Fragment() {
                 binding.tvWeatherCondition.text = "Live Weather • ${weather.cityName}"
                 binding.tvWeatherDetails.text = "Local time • ${weather.localTime}"
                 binding.ivWeatherIcon.setImageResource(weather.iconResId)
-                // Keep FreeMind's context aligned with the city shown on Home.
+                // Keep NDRGPT context aligned with the city shown on Home.
                 preferences.userLocation = weather.cityName
             } else if (_binding != null) {
                 binding.tvWeatherCondition.text = "Live Weather • Tap to retry"
@@ -413,7 +413,7 @@ class HomeFragment : Fragment() {
                                 }
                                 ConversationState.SPEAKING -> {
                                     setOrbState("speaking")
-                                    binding.tvListeningStatus.text = "FreeMind AI SPEAKING..."
+                                    binding.tvListeningStatus.text = "NDRGPT SPEAKING..."
                                     binding.tvListeningStatus.setTextColor(Color.parseColor("#06B6D4"))
                                     binding.tvHoldHint.text = "Tap mic to interrupt"
                                     binding.dotStatusGlow.backgroundTintList = ColorStateList.valueOf(
@@ -569,7 +569,7 @@ class HomeFragment : Fragment() {
             visibility = View.GONE
         }
         panel.addView(android.widget.TextView(requireContext()).apply {
-            text = "FreeMind AI AGENT PROGRESS"
+            text = "NDRGPT AGENT PROGRESS"
             textSize = 11f
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setTextColor(android.graphics.Color.rgb(103, 232, 249))
@@ -591,7 +591,7 @@ class HomeFragment : Fragment() {
                         android.net.Uri.parse("package:${requireContext().packageName}")
                     ))
                 } catch (_: Exception) {
-                    android.widget.Toast.makeText(requireContext(), "Open Android Settings → Apps → FreeMind AI → Display over other apps.", android.widget.Toast.LENGTH_LONG).show()
+                    android.widget.Toast.makeText(requireContext(), "Open Android Settings → Apps → NDRGPT → Display over other apps.", android.widget.Toast.LENGTH_LONG).show()
                 }
             }
         }, android.widget.LinearLayout.LayoutParams(-2, dp(44)))
