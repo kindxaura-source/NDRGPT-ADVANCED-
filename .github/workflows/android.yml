@@ -90,3 +90,5 @@ jobs:
           retention-days: 7
 
 # Build includes local chat assets, Vision TTS, and NDRGPT package identity.
+
+# Rebuild after WebViewCompat signature correction.
