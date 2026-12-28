@@ -229,7 +229,18 @@ class AppPreferences(context: Context) {
         set(value) = prefs.edit().putString(KEY_VOICE, value).apply()
 
     var personality: String
-        get() = prefs.getString(KEY_PERSONALITY, GeminiConstants.PERSONALITY_ASSISTANT) ?: GeminiConstants.PERSONALITY_ASSISTANT
+        get() {
+            val stored = prefs.getString(KEY_PERSONALITY, GeminiConstants.PERSONALITY_ASSISTANT)
+                ?: GeminiConstants.PERSONALITY_ASSISTANT
+            // Migrate visible legacy labels without changing the user's selected mode.
+            return when (stored) {
+                "FreeMind Pro" -> GeminiConstants.PERSONALITY_ASSISTANT
+                "Girlfriend Mode" -> GeminiConstants.PERSONALITY_GIRLFRIEND
+                "Boyfriend Mode" -> GeminiConstants.PERSONALITY_BOYFRIEND
+                "FreeMind Prime Mode" -> GeminiConstants.PERSONALITY_FREEMIND_PRIME
+                else -> stored
+            }
+        }
         set(value) = prefs.edit().putString(KEY_PERSONALITY, value).apply()
 
     var userName: String

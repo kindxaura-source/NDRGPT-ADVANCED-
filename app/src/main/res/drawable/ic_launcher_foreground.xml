@@ -1,39 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FreeMind AI launcher foreground: glowing orb with mind-wave, adaptive-icon safe zone (center 66dp of 108dp). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer glow ring -->
-    <path
-        android:pathData="M54,22a32,32 0,1 0,0.01 0Z"
-        android:strokeWidth="2.5"
-        android:strokeColor="#335B8CFF"
-        android:fillColor="#00000000" />
-    <!-- Orb body -->
-    <path
-        android:pathData="M54,28a26,26 0,1 0,0.01 0Z"
-        android:fillColor="#12224D" />
-    <path
-        android:pathData="M54,28a26,26 0,1 0,0.01 0Z"
-        android:strokeWidth="3"
-        android:strokeColor="#5B8CFF"
-        android:fillColor="#00000000" />
-    <!-- Inner core -->
-    <path
-        android:pathData="M54,40a14,14 0,1 0,0.01 0Z"
-        android:fillColor="#1D3A7A" />
-    <!-- Mind wave across the orb -->
-    <path
-        android:pathData="M34,54 L44,54 L49,43 L55,65 L60,54 L74,54"
-        android:strokeWidth="4"
-        android:strokeColor="#22D3EE"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:fillColor="#00000000" />
-    <!-- Spark node -->
-    <path
-        android:pathData="M54,33a3.5,3.5 0,1 0,0.01 0Z"
-        android:fillColor="#A5F3FC" />
+    <path android:pathData="M8,10 L100,10 L100,98 L8,98 Z" android:fillColor="#040B1D"/>
+    <path android:pathData="M17,76 C13,49 18,22 34,15 C49,8 59,8 74,15 C90,22 96,49 91,76 C86,94 70,99 54,99 C37,99 21,94 17,76 Z"
+        android:strokeColor="#397BFF" android:strokeWidth="2.5" android:fillColor="#07152D"/>
+    <path android:pathData="M22,42 L31,19 L43,36 L54,12 L65,36 L77,19 L86,42 L78,54 L30,54 Z"
+        android:fillColor="#FFC52E" android:strokeColor="#FFF0A0" android:strokeWidth="1.5"/>
+    <path android:pathData="M31,48 L77,48 L73,55 L35,55 Z" android:fillColor="#D88912"/>
+    <path android:pathData="M30,61 L42,39 L53,56 L65,39 L79,61 L67,88 L54,73 L41,88 Z"
+        android:fillColor="#16D7F5" android:strokeColor="#B8F8FF" android:strokeWidth="1.5"/>
+    <path android:pathData="M42,39 L54,73 L41,88 L30,61 Z" android:fillColor="#20BFEA"/>
+    <path android:pathData="M54,56 L65,39 L79,61 L67,88 L54,73 Z" android:fillColor="#7146E8"/>
+    <path android:pathData="M42,39 L54,56 L65,39 L54,73 Z" android:fillColor="#E7FCFF"/>
+    <path android:pathData="M54,73 L67,88 L41,88 Z" android:fillColor="#1A6DCC"/>
+    <path android:pathData="M54,4 L57,10 L54,16 L51,10 Z" android:fillColor="#FFE37B"/>
 </vector>

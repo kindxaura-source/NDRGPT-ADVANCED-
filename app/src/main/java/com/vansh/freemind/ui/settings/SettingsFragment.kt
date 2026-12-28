@@ -65,11 +65,17 @@ class SettingsFragment : Fragment() {
     }
 
     private fun loadUserData() {
-        val userName = preferences.userName.ifBlank { "Vansh" }
+        val userName = preferences.userName.ifBlank { "Nayandeep Roy" }
         binding.tvProfileName.text = userName
-        binding.tvProfileSubtitle.text = "FreeMind AI OPERATOR • PRIMARY USER"
+        binding.tvProfileSubtitle.text = "NDRGPT • AI ASSISTANT OWNER"
 
-        // Owner Voice Profile Status
+        binding.chipProfileVoiceStatus.visibility = View.GONE
+        binding.rowOwnerVoice.visibility = View.GONE
+        binding.rowOverlayAvatars.visibility = View.GONE
+        binding.rowApplications.visibility = View.GONE
+        binding.rowPrivacyPolicy.visibility = View.GONE
+
+        // Owner Voice Profile Status (legacy hidden views)
         val hasVoiceProfile = preferences.hasOwnerVoiceProfile()
         if (hasVoiceProfile) {
             binding.tvOwnerVoiceBadge.text = "ACTIVE"
@@ -129,15 +135,7 @@ class SettingsFragment : Fragment() {
             showEditNameDialog()
         }
 
-        // Voice Status Chip on Profile Card -> Opens Voice Enrollment
-        binding.chipProfileVoiceStatus.setOnClickListener {
-            startActivity(Intent(requireContext(), VoiceEnrollmentActivity::class.java))
-        }
-
-        // Section 1: AI & Voice Intelligence
-        binding.rowOwnerVoice.setOnClickListener {
-            startActivity(Intent(requireContext(), VoiceEnrollmentActivity::class.java))
-        }
+        // Owner Voice Biometrics is removed from the NDRGPT settings UI.
 
         binding.rowLanguage.setOnClickListener {
             showLanguageDialog()
@@ -166,44 +164,26 @@ class SettingsFragment : Fragment() {
             startActivity(Intent(requireContext(), PermissionActivity::class.java))
         }
 
-        binding.rowOverlayAvatars.setOnClickListener {
-            startActivity(Intent(requireContext(), OverlayAvatarActivity::class.java))
-        }
-
-        binding.rowApplications.setOnClickListener {
-            startActivity(Intent(requireContext(), HandsFreeActivity::class.java))
-        }
-
         // Section 3: Appearance & Security
         binding.rowAppTheme.setOnClickListener {
             ThemeSelectionBottomSheet.newInstance().show(childFragmentManager, ThemeSelectionBottomSheet.TAG)
         }
 
-        binding.rowPrivacyPolicy.setOnClickListener {
-            startActivity(Intent(requireContext(), PrivacyShieldActivity::class.java))
-        }
-
         binding.rowAppIdentity.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
-                .setTitle("FreeMind AI App Identity")
+                .setTitle("NDRGPT Identity")
                 .setMessage(com.vansh.freemind.security.AppIdentityVerifier.report(requireContext()))
                 .setPositiveButton("Close", null)
                 .show()
         }
 
         // Social Media Community Buttons
-        binding.btnSocialGithub.setOnClickListener {
-            openUrl(DeveloperInfo.GITHUB_URL)
-        }
-
+        binding.btnSocialGithub.visibility = View.GONE
+        binding.btnSocialInstagram.contentDescription = "WhatsApp"
         binding.btnSocialInstagram.setOnClickListener {
-            openUrl(DeveloperInfo.INSTAGRAM_URL)
+            openUrl(DeveloperInfo.WHATSAPP_URL)
         }
-
-
-        binding.tvFooterCredit.setOnClickListener {
-            openUrl(DeveloperInfo.GITHUB_URL)
-        }
+        binding.tvFooterCredit.setOnClickListener(null)
     }
 
     private fun showLanguageDialog() {
@@ -225,7 +205,7 @@ class SettingsFragment : Fragment() {
     private fun showWakeWordDialog() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Wake Words & Sensitivity")
-            .setMessage("• Wake Words: 'FreeMind', 'Hey FreeMind'\n• Acoustic Trigger: Double Clap detection\n• Standby Mode: Low-power local Vosk offline engine\n\nWhen standby listening is active, FreeMind awakens instantly upon hearing your voice.")
+            .setMessage("• Wake Words: 'NDRGPT', 'Hey Nayandeep'\n• Acoustic Trigger: Double Clap detection\n• Standby Mode: Low-power local Vosk offline engine\n\nWhen standby listening is active, NDRGPT awakens when the configured wake phrase is detected.")
             .setPositiveButton("Got It", null)
             .show()
     }
@@ -233,19 +213,19 @@ class SettingsFragment : Fragment() {
     private fun showAppAutomationDialog() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Autonomous App Automation")
-            .setMessage("FreeMind is integrated with your device capabilities:\n\n• WhatsApp: Hands-free messaging & calls\n• YouTube: Search and playback automation\n• Phone Controls: Flashlight, Volume, Brightness, Bluetooth\n• Apps & Tools: Launch, search, and manage apps via voice")
+            .setMessage("NDRGPT is integrated with your device capabilities:\n\n• WhatsApp: Hands-free messaging & calls\n• YouTube: Search and playback automation\n• Phone Controls: Flashlight, Volume, Brightness, Bluetooth\n• Apps & Tools: Launch, search, and manage apps via voice")
             .setPositiveButton("Close", null)
             .show()
     }
 
     private fun showEditNameDialog() {
         val input = EditText(requireContext()).apply {
-            setText(preferences.userName.ifBlank { "Vansh" })
+            setText(preferences.userName.ifBlank { "Nayandeep Roy" })
             setSelection(text.length)
         }
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Operator Name")
-            .setMessage("Enter the name FreeMind should use to address you:")
+            .setMessage("Enter the name NDRGPT should use to address you:")
             .setView(input)
             .setPositiveButton("Save") { _, _ ->
                 val newName = input.text.toString().trim()

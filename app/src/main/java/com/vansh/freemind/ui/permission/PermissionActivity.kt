@@ -86,11 +86,7 @@ class PermissionActivity : AppCompatActivity() {
             }
         }
 
-        binding.btnGrantOverlay.setOnClickListener {
-            if (!PermissionHelper.hasOverlayPermission(this)) {
-                PermissionHelper.requestOverlayPermission(this)
-            } else PermissionHelper.requestOverlayPermission(this)
-        }
+        binding.cardOverlayPermission.visibility = View.GONE
 
         binding.btnGrantAccessibility.setOnClickListener {
             PermissionHelper.openAccessibilitySettings(this)
@@ -114,13 +110,11 @@ class PermissionActivity : AppCompatActivity() {
         val hasMic = PermissionHelper.hasRecordAudioPermission(this)
         val hasLoc = PermissionHelper.hasLocationPermission(this)
         val hasNotif = PermissionHelper.hasNotificationPermission(this)
-        val hasOverlay = PermissionHelper.hasOverlayPermission(this)
         val hasA11y = PermissionHelper.isAccessibilityServiceEnabled(this)
 
         updateCardState(hasMic, binding.tvStatusMic, binding.btnGrantMic)
         updateCardState(hasLoc, binding.tvStatusLocation, binding.btnGrantLocation)
         updateCardState(hasNotif, binding.tvStatusNotification, binding.btnGrantNotification)
-        updateCardState(hasOverlay, binding.tvStatusOverlay, binding.btnGrantOverlay)
         updateCardState(hasA11y, binding.tvStatusAccessibility, binding.btnGrantAccessibility)
         updateExtraPermission("contacts", PermissionHelper.hasContactsPermission(this))
         updateExtraPermission("phone", hasPermission(Manifest.permission.CALL_PHONE))
@@ -179,8 +173,6 @@ class PermissionActivity : AppCompatActivity() {
             allPermissionsLauncher.launch(missing.toTypedArray())
         } else if (!PermissionHelper.isAccessibilityServiceEnabled(this)) {
             PermissionHelper.openAccessibilitySettings(this)
-        } else if (!PermissionHelper.hasOverlayPermission(this)) {
-            PermissionHelper.requestOverlayPermission(this)
         }
     }
 

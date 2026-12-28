@@ -45,7 +45,7 @@ class PersonaActivity : AppCompatActivity() {
         }
         selectPersona(initialPersona, updateVoiceDefault = false)
 
-        binding.etUserName.setText(preferences.userName.ifBlank { "Vansh Thakur" })
+        binding.etUserName.setText(preferences.userName.ifBlank { "Nayandeep Roy" })
 
         selectVoice(preferences.voice)
         updatePersonaPreview()
@@ -58,7 +58,7 @@ class PersonaActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = updatePersonaPreview()
             override fun afterTextChanged(s: Editable?) = Unit
         })
-        binding.cardPersonaFreeMind.setOnClickListener {
+        binding.cardPersonaNDRGPT.setOnClickListener {
             selectPersona(GeminiConstants.PERSONALITY_ASSISTANT, updateVoiceDefault = true)
         }
 
@@ -82,7 +82,7 @@ class PersonaActivity : AppCompatActivity() {
     private fun selectPersona(personaKey: String, updateVoiceDefault: Boolean) {
         currentSelectedPersona = personaKey
 
-        binding.rbSelectFreeMind.isChecked = (personaKey == GeminiConstants.PERSONALITY_ASSISTANT)
+        binding.rbSelectNDRGPT.isChecked = (personaKey == GeminiConstants.PERSONALITY_ASSISTANT)
         binding.rbSelectGirlfriend.isChecked = (personaKey == GeminiConstants.PERSONALITY_GIRLFRIEND)
         binding.rbSelectBoyfriend.isChecked = (personaKey == GeminiConstants.PERSONALITY_BOYFRIEND)
         binding.rbSelectPrime.isChecked = (personaKey == GeminiConstants.PERSONALITY_FREEMIND_PRIME)
@@ -103,10 +103,10 @@ class PersonaActivity : AppCompatActivity() {
         val persona = when (currentSelectedPersona) {
             GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari"
             GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir"
-            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "Vansh Thakur"
-            else -> "FreeMind Pro"
+            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "Nayandeep Roy"
+            else -> "NDRGPT Pro"
         }
-        val operator = binding.etUserName.text?.toString()?.trim().takeUnless { it.isNullOrBlank() } ?: "Vansh Thakur"
+        val operator = binding.etUserName.text?.toString()?.trim().takeUnless { it.isNullOrBlank() } ?: "Nayandeep Roy"
         binding.tvPersonaPreview.text = "$persona · ${getSelectedVoice()}"
         binding.tvPersonaGreeting.text = "Ready to help, $operator."
     }
@@ -137,7 +137,7 @@ class PersonaActivity : AppCompatActivity() {
         if (!userName.isNullOrBlank()) {
             preferences.userName = userName
         } else {
-            preferences.userName = "Vansh Thakur"
+            preferences.userName = "Nayandeep Roy"
         }
 
         val voice = getSelectedVoice()
@@ -145,10 +145,10 @@ class PersonaActivity : AppCompatActivity() {
         preferences.personality = currentSelectedPersona
 
         val personaDisplayName = when (currentSelectedPersona) {
-            GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari (Girlfriend Mode)"
-            GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir (Boyfriend Mode)"
-            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "FreeMind Prime Neural Core"
-            else -> "FreeMind Pro"
+            GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari Creative Mode"
+            GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir Focus Mode"
+            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "NDRGPT Advanced Neural Core"
+            else -> "NDRGPT Pro"
         }
 
         Toast.makeText(

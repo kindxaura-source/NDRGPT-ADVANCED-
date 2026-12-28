@@ -150,7 +150,7 @@
                             android:id="@+id/tvProfileName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Vansh"
+                            android:text="Nayandeep Roy"
                             android:textColor="?attr/themeTextPrimary"
                             android:textSize="18sp"
                             android:fontFamily="sans-serif-medium"
@@ -160,7 +160,7 @@
                             android:id="@+id/tvProfileSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="FreeMind AI OPERATOR • PRIMARY USER"
+                            android:text="NDRGPT • AI ASSISTANT OWNER"
                             android:textColor="?attr/themeTextMuted"
                             android:textSize="11sp"
                             android:letterSpacing="0.06"
@@ -235,7 +235,7 @@
                             android:id="@+id/tvProfilePersonaChip"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="FreeMind AI PRO"
+                            android:text="NDRGPT PRO"
                             android:textColor="?attr/themeAccent"
                             android:textSize="10sp"
                             android:textStyle="bold"
@@ -461,7 +461,7 @@
                             android:id="@+id/tvCurrentPersona"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="FreeMind Pro • Voice: Puck"
+                            android:text="NDRGPT Pro • Voice: Puck"
                             android:textColor="?attr/themeTextMuted"
                             android:textSize="12sp"
                             android:fontFamily="sans-serif"
@@ -1119,9 +1119,8 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_freemind_icon_square"
-                    android:src="@drawable/ic_social_instagram"
-                    app:tint="?attr/themeAccent"
-                    android:contentDescription="Instagram" />
+                    android:src="@drawable/ic_social_whatsapp"
+                    android:contentDescription="WhatsApp" />
 
             </LinearLayout>
 
@@ -1130,7 +1129,7 @@
                 android:id="@+id/tvFooterCredit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="FreeMind AI INTELLIGENCE OS • v3.1 PRO\nEngineered by Vansh Thakur"
+                android:text="NDRGPT • v5 By Nayandeep Roy"
                 android:textColor="?attr/themeTextMuted"
                 android:textSize="12sp"
                 android:fontFamily="sans-serif-medium"
