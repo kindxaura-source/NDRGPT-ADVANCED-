@@ -52,10 +52,10 @@ object GeminiConstants {
         "Zephyr"
     )
 
-    const val PERSONALITY_ASSISTANT = "FreeMind Pro"
-    const val PERSONALITY_GIRLFRIEND = "Girlfriend Mode"
-    const val PERSONALITY_BOYFRIEND = "Boyfriend Mode"
-    const val PERSONALITY_FREEMIND_PRIME = "FreeMind Prime Mode"
+    const val PERSONALITY_ASSISTANT = "NDRGPT Pro"
+    const val PERSONALITY_GIRLFRIEND = "Creative Mode"
+    const val PERSONALITY_BOYFRIEND = "Focus Mode"
+    const val PERSONALITY_FREEMIND_PRIME = "NDRGPT Advanced Mode"
     const val PERSONALITY_COMPANION = "Companion Mode"
     const val PERSONALITY_PROFESSIONAL = "Professional Mode"
     const val PERSONALITY_FOCUS = "Focus Mode"
