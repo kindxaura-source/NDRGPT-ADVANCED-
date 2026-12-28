@@ -2,17 +2,17 @@
 
 <div align="center">
 
-# 🧠 FreeMind AI
+# NDRGPT
 
-### Your phone, controlled by your voice.
+### Your AI assistant for voice, vision and Android workflows.
 
-**FreeMind AI** is a Tony Stark-style Android assistant by **Vansh Thakur**.
-Talk to it in Hindi, English or Hinglish — it doesn't just answer, it **does the task**:
-opens apps, sends WhatsApp messages, plays YouTube, reads your screen, and automates
-multi-step phone workflows through Gemini Live + Accessibility.
+**NDRGPT** is an Android AI assistant developed by **Nayandeep Roy**.
+This repository is a rebranded and extended fork of the MIT-licensed FreeMind AI project.
+It combines voice interaction, screen understanding, authorized Android automation and camera vision.
+Original upstream attribution and license terms are preserved in `LICENSE`.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Developer](https://img.shields.io/badge/developer-Vansh%20Thakur-orange.svg)
+![Developer](https://img.shields.io/badge/developer-Nayandeep%20Roy-orange.svg)
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)
 ![Kotlin](https://img.shields.io/badge/language-Kotlin-purple.svg)
 ![Version](https://img.shields.io/badge/version-1.8.7-red.svg)
@@ -25,7 +25,7 @@ multi-step phone workflows through Gemini Live + Accessibility.
 
 | Build | Link |
 |---|---|
-| Latest debug APK (CI artifact) | [GitHub Actions → Android Build](https://github.com/vanshrajput578/FreeMind-AI/actions) |
+| Latest NDRGPT debug APK (CI artifact) | [GitHub Actions → Android Build](https://github.com/vanshrajput578/FreeMind-AI/actions) |
 | Source code | [github.com/vanshrajput578/FreeMind-AI](https://github.com/vanshrajput578/FreeMind-AI) |
 
 > Release builds are signed with the developer's own keystore. Debug APKs from CI
