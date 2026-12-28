@@ -32,7 +32,6 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 
 /** Camera Vision: on-device OCR, object, face, scene-label and QR/barcode analysis. */
-@ExperimentalGetImage
 class NDRGPTVisionActivity : AppCompatActivity() {
     private lateinit var preview: PreviewView
     private lateinit var result: TextView
@@ -89,6 +88,7 @@ class NDRGPTVisionActivity : AppCompatActivity() {
         val imageCapture = capture ?: run { result.text = "Camera is starting. Try again in a moment."; return }
         result.text = "Analyzing camera frame…"
         imageCapture.takePicture(ContextCompat.getMainExecutor(this), object : ImageCapture.OnImageCapturedCallback() {
+            @ExperimentalGetImage
             override fun onCaptureSuccess(image: androidx.camera.core.ImageProxy) {
                 lifecycleScope.launch {
                     try {
