@@ -174,7 +174,6 @@ class PermissionActivity : AppCompatActivity() {
         } else if (!PermissionHelper.isAccessibilityServiceEnabled(this)) {
             PermissionHelper.openAccessibilitySettings(this)
         }
-        }
     }
 
     private fun hasPermission(permission: String) = ContextCompat.checkSelfPermission(this, permission) == android.content.pm.PackageManager.PERMISSION_GRANTED
