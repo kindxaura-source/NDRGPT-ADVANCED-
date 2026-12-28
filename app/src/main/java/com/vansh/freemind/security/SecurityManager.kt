@@ -8,18 +8,18 @@ import java.security.MessageDigest
 import kotlin.system.exitProcess
 
 /**
- * FreeMind AI ASSISTANT — SECURITY MODULE
- * Developer       : Vansh Thakur
- * Copyright © 2026 Vansh Thakur. MIT License.
+ * NDRGPT — SECURITY MODULE
+ * Developer       : Nayandeep Roy
+ * Copyright © 2026 Nayandeep Roy. MIT License.
  */
 object SecurityManager {
 
-    const val DEVELOPER_NAME    = "Vansh Thakur"
-    const val COPYRIGHT_NOTICE  = "Copyright © 2026 Vansh Thakur. MIT License."
+    const val DEVELOPER_NAME    = "Nayandeep Roy"
+    const val COPYRIGHT_NOTICE  = "Copyright © 2026 Nayandeep Roy. MIT License."
     const val GITHUB_REPO       = DeveloperInfo.GITHUB_URL
     const val LICENSE_NAME      = "MIT License"
 
-    private const val EXPECTED_PACKAGE = "com.vansh.freemind"
+    private const val EXPECTED_PACKAGE = "com.powerful.ndrgpt"
 
     fun verify(context: Context) {
         checkPackageName(context)
@@ -30,7 +30,7 @@ object SecurityManager {
             showTamperAlert(
                 context,
                 "Clone Detected",
-                "This is an unauthorised clone of the FreeMind AI app by $DEVELOPER_NAME.\n\n" +
+                "This package identity does not match the NDRGPT application by $DEVELOPER_NAME.\n\n" +
                 "Original: $EXPECTED_PACKAGE\n" +
                 "Found   : ${context.packageName}\n\n" +
                 "The app will now close. Please download the official version from:\n$GITHUB_REPO"
