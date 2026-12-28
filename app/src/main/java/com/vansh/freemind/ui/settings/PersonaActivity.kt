@@ -45,7 +45,7 @@ class PersonaActivity : AppCompatActivity() {
         }
         selectPersona(initialPersona, updateVoiceDefault = false)
 
-        binding.etUserName.setText(preferences.userName.ifBlank { "Vansh Thakur" })
+        binding.etUserName.setText(preferences.userName.ifBlank { "Nayandeep Roy" })
 
         selectVoice(preferences.voice)
         updatePersonaPreview()
@@ -104,9 +104,9 @@ class PersonaActivity : AppCompatActivity() {
             GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari"
             GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir"
             GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "Vansh Thakur"
-            else -> "FreeMind Pro"
+            else -> "NDRGPT Pro"
         }
-        val operator = binding.etUserName.text?.toString()?.trim().takeUnless { it.isNullOrBlank() } ?: "Vansh Thakur"
+        val operator = binding.etUserName.text?.toString()?.trim().takeUnless { it.isNullOrBlank() } ?: "Nayandeep Roy"
         binding.tvPersonaPreview.text = "$persona · ${getSelectedVoice()}"
         binding.tvPersonaGreeting.text = "Ready to help, $operator."
     }
@@ -145,9 +145,9 @@ class PersonaActivity : AppCompatActivity() {
         preferences.personality = currentSelectedPersona
 
         val personaDisplayName = when (currentSelectedPersona) {
-            GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari (Girlfriend Mode)"
-            GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir (Boyfriend Mode)"
-            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "FreeMind Prime Neural Core"
+            GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari Creative Mode"
+            GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir Focus Mode"
+            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "NDRGPT Advanced Neural Core"
             else -> "FreeMind Pro"
         }
 
