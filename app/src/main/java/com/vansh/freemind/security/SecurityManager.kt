@@ -9,17 +9,17 @@ import kotlin.system.exitProcess
 
 /**
  * FreeMind AI ASSISTANT — SECURITY MODULE
- * Developer       : Vansh Thakur
- * Copyright © 2026 Vansh Thakur. MIT License.
+ * Developer       : Nayandeep Roy
+ * Copyright © 2026 Nayandeep Roy. MIT License.
  */
 object SecurityManager {
 
-    const val DEVELOPER_NAME    = "Vansh Thakur"
-    const val COPYRIGHT_NOTICE  = "Copyright © 2026 Vansh Thakur. MIT License."
+    const val DEVELOPER_NAME    = "Nayandeep Roy"
+    const val COPYRIGHT_NOTICE  = "Copyright © 2026 Nayandeep Roy. MIT License."
     const val GITHUB_REPO       = DeveloperInfo.GITHUB_URL
     const val LICENSE_NAME      = "MIT License"
 
-    private const val EXPECTED_PACKAGE = "com.vansh.freemind"
+    private const val EXPECTED_PACKAGE = "com.powerful.ndrgpt"
 
     fun verify(context: Context) {
         checkPackageName(context)
