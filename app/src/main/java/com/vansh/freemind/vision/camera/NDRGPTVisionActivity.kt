@@ -3,6 +3,8 @@ package com.vansh.freemind.vision.camera
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -33,6 +35,9 @@ import kotlin.coroutines.resume
 
 /** Camera Vision: on-device OCR, object, face, scene-label and QR/barcode analysis. */
 class NDRGPTVisionActivity : AppCompatActivity() {
+    private var visionTts: TextToSpeech? = null
+    private var ttsReady = false
+    private var pendingSpeech: String? = null
     private lateinit var preview: PreviewView
     private lateinit var result: TextView
     private var capture: ImageCapture? = null
@@ -47,6 +52,7 @@ class NDRGPTVisionActivity : AppCompatActivity() {
         setContentView(com.vansh.freemind.R.layout.activity_ndrgpt_vision)
         preview = findViewById(com.vansh.freemind.R.id.visionPreview)
         result = findViewById(com.vansh.freemind.R.id.visionResult)
+        initVisionVoice()
         findViewById<TextView>(com.vansh.freemind.R.id.visionClose).setOnClickListener { finish() }
         bindMode(com.vansh.freemind.R.id.visionText, "ocr")
         bindMode(com.vansh.freemind.R.id.visionObjects, "objects")
@@ -107,6 +113,7 @@ class NDRGPTVisionActivity : AppCompatActivity() {
                             }
                         }
                         result.text = answer
+                        speakVisionResult(answer)
                     } catch (e: Exception) {
                         result.text = "Vision analysis failed: ${e.message ?: "unknown error"}"
                     } finally {
@@ -162,5 +169,71 @@ class NDRGPTVisionActivity : AppCompatActivity() {
             client.close()
             c.resume(if (codes.isEmpty()) "No QR or barcode found." else "Codes: " + codes.joinToString("; ") { it.rawValue ?: "Unreadable code" })
         }.addOnFailureListener { e -> client.close(); c.resume("Code scan failed: ${e.message}") }
+    }
+
+    private fun initVisionVoice() {
+        visionTts = TextToSpeech(this) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                ttsReady = true
+                applySelectedVoiceLanguage()
+                pendingSpeech?.let { speakVisionResult(it) }
+                pendingSpeech = null
+            }
+        }
+    }
+
+    private fun selectedLocale(): Locale {
+        val selected = try {
+            com.vansh.freemind.FreeMindApp.instance.preferences.language
+        } catch (_: Exception) { "Auto" }
+        val value = selected.lowercase(Locale.ROOT)
+        val tag = when {
+            value.contains("beng") || value.contains("বাংলা") -> "bn-IN"
+            value.contains("hindi") || value.contains("हिन्दी") -> "hi-IN"
+            value.contains("spanish") -> "es-ES"
+            value.contains("french") -> "fr-FR"
+            value.contains("german") -> "de-DE"
+            value.contains("japanese") -> "ja-JP"
+            value.contains("chinese") -> "zh-CN"
+            value.contains("arabic") -> "ar"
+            value.contains("portuguese") -> "pt-BR"
+            value.contains("english") -> "en-IN"
+            else -> return resources.configuration.locales[0] ?: Locale.getDefault()
+        }
+        return Locale.forLanguageTag(tag)
+    }
+
+    private fun applySelectedVoiceLanguage() {
+        val engine = visionTts ?: return
+        try {
+            val status = engine.setLanguage(selectedLocale())
+            if (status == TextToSpeech.LANG_MISSING_DATA || status == TextToSpeech.LANG_NOT_SUPPORTED) {
+                engine.setLanguage(Locale.getDefault())
+            }
+            engine.setSpeechRate(0.96f)
+            engine.setPitch(1.0f)
+        } catch (_: Exception) {
+            try { engine.setLanguage(Locale.getDefault()) } catch (_: Exception) {}
+        }
+    }
+
+    private fun speakVisionResult(text: String) {
+        if (!ttsReady) {
+            pendingSpeech = text
+            return
+        }
+        val clean = text.replace(Regex("\\s+"), " ").trim()
+        if (clean.isEmpty()) return
+        applySelectedVoiceLanguage()
+        visionTts?.speak(clean.take(1800), TextToSpeech.QUEUE_FLUSH, null, "ndr-vision-result")
+    }
+
+    override fun onDestroy() {
+        try {
+            visionTts?.stop()
+            visionTts?.shutdown()
+        } catch (_: Exception) {}
+        visionTts = null
+        super.onDestroy()
     }
 }
