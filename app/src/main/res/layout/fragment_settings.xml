@@ -1119,9 +1119,9 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_freemind_icon_square"
-                    android:src="@drawable/ic_social_instagram"
-                    app:tint="?attr/themeAccent"
-                    android:contentDescription="Instagram" />
+                    android:src="@drawable/ic_nav_chat"
+                    app:tint="#25D366"
+                    android:contentDescription="WhatsApp" />
 
             </LinearLayout>
 
