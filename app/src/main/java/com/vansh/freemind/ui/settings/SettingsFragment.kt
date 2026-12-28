@@ -205,7 +205,7 @@ class SettingsFragment : Fragment() {
     private fun showWakeWordDialog() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Wake Words & Sensitivity")
-            .setMessage("• Wake Words: 'FreeMind', 'Hey FreeMind'\n• Acoustic Trigger: Double Clap detection\n• Standby Mode: Low-power local Vosk offline engine\n\nWhen standby listening is active, FreeMind awakens instantly upon hearing your voice.")
+            .setMessage("• Wake Words: 'NDRGPT', 'Hey Nayandeep'\n• Acoustic Trigger: Double Clap detection\n• Standby Mode: Low-power local Vosk offline engine\n\nWhen standby listening is active, NDRGPT awakens when the configured wake phrase is detected.")
             .setPositiveButton("Got It", null)
             .show()
     }
@@ -213,7 +213,7 @@ class SettingsFragment : Fragment() {
     private fun showAppAutomationDialog() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Autonomous App Automation")
-            .setMessage("FreeMind is integrated with your device capabilities:\n\n• WhatsApp: Hands-free messaging & calls\n• YouTube: Search and playback automation\n• Phone Controls: Flashlight, Volume, Brightness, Bluetooth\n• Apps & Tools: Launch, search, and manage apps via voice")
+            .setMessage("NDRGPT is integrated with your device capabilities:\n\n• WhatsApp: Hands-free messaging & calls\n• YouTube: Search and playback automation\n• Phone Controls: Flashlight, Volume, Brightness, Bluetooth\n• Apps & Tools: Launch, search, and manage apps via voice")
             .setPositiveButton("Close", null)
             .show()
     }
