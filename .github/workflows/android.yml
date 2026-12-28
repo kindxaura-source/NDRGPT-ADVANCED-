@@ -51,7 +51,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: freemind-ai-reports
+          name: ndrgpt-build-reports
           path: |
             app/build/reports/tests/
             app/build/reports/lint-results-debug.html
