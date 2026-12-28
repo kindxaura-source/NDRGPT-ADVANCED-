@@ -35,18 +35,18 @@ jobs:
           if "<html" not in html.lower():
               raise SystemExit("Bundled NDRGPT asset is not a valid HTML document")
           html, gemini_count = re.subn(
-              r'const\\s+GEMINI_API_KEYS\\s*=\\s*\\[[\\s\\S]*?\\];',
+              r'const\s+GEMINI_API_KEYS\s*=\s*\[[\s\S]*?\];',
               'const GEMINI_API_KEYS = [];',
               html,
               count=1
           )
           html, news_count = re.subn(
-              r"""const\\s+NEWSDATA_API_KEY\\s*=\\s*["'][^"']*["']\\s*;""",
+              r"""const\s+NEWSDATA_API_KEY\s*=\s*["'][^"']*["']\s*;""",
               'const NEWSDATA_API_KEY = "";',
               html,
               count=1
           )
-          if re.search(r'const\\s+GEMINI_API_KEYS\\s*=\\s*\\[\\s*["\']', html):
+          if re.search(r'const\s+GEMINI_API_KEYS\s*=\s*\[\s*["\']', html):
               raise SystemExit("A Gemini API key remains in GEMINI_API_KEYS")
           p.write_text(html, encoding="utf-8")
           print(f"Bundled {p.stat().st_size} bytes; Gemini key block sanitized={gemini_count}; NewsData key sanitized={news_count}")
@@ -57,7 +57,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Install Android 34 platform
         shell: bash
         run: |
@@ -65,16 +64,13 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           { yes || true; } | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses > /dev/null
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
-
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-
       - name: Test, lint and build debug APK
         run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
@@ -82,7 +78,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
       - name: Upload reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
