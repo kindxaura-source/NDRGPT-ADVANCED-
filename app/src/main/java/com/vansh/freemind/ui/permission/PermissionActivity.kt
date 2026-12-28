@@ -233,7 +233,7 @@ class PermissionActivity : AppCompatActivity() {
         card("phone", "Phone calls", "Needed only when you ask NDRGPT to place a normal phone call.", com.vansh.freemind.R.drawable.ic_settings_voice) {
             if (!hasPermission(Manifest.permission.CALL_PHONE)) callLauncher.launch(Manifest.permission.CALL_PHONE) else PermissionHelper.openAppSettings(this)
         }
-        card("camera", "Camera and flashlight", "Camera access is used only for the flashlight control.", com.vansh.freemind.R.drawable.ic_settings_orb) {
+        card("camera", "Camera and flashlight", "Used by NDRGPT Vision for on-device text, object, face, scene and QR/barcode recognition, and by flashlight controls.", com.vansh.freemind.R.drawable.ic_settings_orb) {
             if (!hasPermission(Manifest.permission.CAMERA)) cameraLauncher.launch(Manifest.permission.CAMERA) else PermissionHelper.openAppSettings(this)
         }
         card("bluetooth", "Nearby Bluetooth devices", "Optional: allows NDRGPT to detect and route audio to a connected headset.", com.vansh.freemind.R.drawable.ic_settings_plug) {
