@@ -103,7 +103,7 @@ class PersonaActivity : AppCompatActivity() {
         val persona = when (currentSelectedPersona) {
             GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari"
             GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir"
-            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "Vansh Thakur"
+            GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "Nayandeep Roy"
             else -> "NDRGPT Pro"
         }
         val operator = binding.etUserName.text?.toString()?.trim().takeUnless { it.isNullOrBlank() } ?: "Nayandeep Roy"
@@ -137,7 +137,7 @@ class PersonaActivity : AppCompatActivity() {
         if (!userName.isNullOrBlank()) {
             preferences.userName = userName
         } else {
-            preferences.userName = "Vansh Thakur"
+            preferences.userName = "Nayandeep Roy"
         }
 
         val voice = getSelectedVoice()
@@ -148,7 +148,7 @@ class PersonaActivity : AppCompatActivity() {
             GeminiConstants.PERSONALITY_GIRLFRIEND -> "Pari Creative Mode"
             GeminiConstants.PERSONALITY_BOYFRIEND -> "Kabir Focus Mode"
             GeminiConstants.PERSONALITY_FREEMIND_PRIME -> "NDRGPT Advanced Neural Core"
-            else -> "FreeMind Pro"
+            else -> "NDRGPT Pro"
         }
 
         Toast.makeText(
