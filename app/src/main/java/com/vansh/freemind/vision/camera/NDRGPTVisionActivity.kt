@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
@@ -31,6 +32,7 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 
 /** Camera Vision: on-device OCR, object, face, scene-label and QR/barcode analysis. */
+@OptIn(ExperimentalGetImage::class)
 class NDRGPTVisionActivity : AppCompatActivity() {
     private lateinit var preview: PreviewView
     private lateinit var result: TextView
