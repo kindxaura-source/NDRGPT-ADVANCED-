@@ -47,13 +47,15 @@ class NDRGPTChatActivity : AppCompatActivity() {
                     return assetLoader.shouldInterceptRequest(request.url)
                 }
 
+                @Suppress("DEPRECATION")
                 override fun shouldOverrideUrlLoading(
                     view: WebView?,
-                    request: WebResourceRequest
+                    url: String?
                 ): Boolean {
-                    val url = request.url
-                    return url.host != "appassets.androidplatform.net" &&
-                        url.scheme != "https" && url.scheme != "http"
+                    val uri = url?.let { android.net.Uri.parse(it) }
+                    return uri != null &&
+                        uri.host != "appassets.androidplatform.net" &&
+                        uri.scheme != "https" && uri.scheme != "http"
                 }
             }
         }
