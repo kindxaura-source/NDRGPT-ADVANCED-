@@ -242,7 +242,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupNavigationDock() {
         binding.tabHome.setOnClickListener { selectTab(TAB_HOME) }
-        binding.tabChat.setOnClickListener { selectTab(TAB_CHAT) }
+        binding.tabChat.setOnClickListener { startActivity(Intent(this, com.vansh.freemind.ui.chat.NDRGPTChatActivity::class.java)) }
         binding.tabSettings.setOnClickListener { selectTab(TAB_SETTINGS) }
         binding.tabUpdates.setOnClickListener { selectTab(TAB_UPDATES) }
 
