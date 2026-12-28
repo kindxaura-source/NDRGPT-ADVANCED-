@@ -103,7 +103,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="FreeMind Pro · Charon"
+                        android:text="NDRGPT Pro · Charon"
                         android:textColor="?attr/themeTextPrimary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -113,7 +113,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
-                        android:text="Ready to help, Vansh Thakur."
+                        android:text="Ready to help, Nayandeep Roy."
                         android:textColor="?attr/themeTextMuted"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -203,7 +203,7 @@
                     android:focusable="false" />
             </LinearLayout>
 
-            <!-- 2. Girlfriend Mode (Pari) -->
+            <!-- 2. Creative Mode (Pari) -->
             <LinearLayout
                 android:id="@+id/cardPersonaGirlfriend"
                 android:layout_width="match_parent"
@@ -272,7 +272,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Caring, warm, affectionate Hinglish companion"
+                        android:text="Creative, friendly and helpful Hindi-English assistant"
                         android:textColor="?attr/themeTextMuted"
                         android:textSize="12sp"
                         android:fontFamily="sans-serif"
@@ -287,7 +287,7 @@
                     android:focusable="false" />
             </LinearLayout>
 
-            <!-- 3. Boyfriend Mode (Kabir) -->
+            <!-- 3. Focus Mode (Kabir) -->
             <LinearLayout
                 android:id="@+id/cardPersonaBoyfriend"
                 android:layout_width="match_parent"
@@ -356,7 +356,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Charismatic, protective &amp; supportive partner"
+                        android:text="Clear, focused and supportive problem-solving assistant"
                         android:textColor="?attr/themeTextMuted"
                         android:textSize="12sp"
                         android:fontFamily="sans-serif"
@@ -371,7 +371,7 @@
                     android:focusable="false" />
             </LinearLayout>
 
-            <!-- 4. FreeMind AI Prime Mode -->
+            <!-- 4. NDRGPT Advanced Mode -->
             <LinearLayout
                 android:id="@+id/cardPersonaPrime"
                 android:layout_width="match_parent"
