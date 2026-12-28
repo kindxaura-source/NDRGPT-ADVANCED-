@@ -28,7 +28,8 @@ data class WeatherData(
     val condition: String,
     val details: String,
     val iconResId: Int,
-    val cityName: String
+    val cityName: String,
+    val localTime: String
 )
 
 object LocationWeatherHelper {
@@ -168,6 +169,7 @@ object LocationWeatherHelper {
                 val feelsLike = current.getDouble("apparent_temperature")
                 val humidity = current.getInt("relative_humidity_2m")
                 val code = current.getInt("weather_code")
+                val localTime = current.optString("time").substringAfter("T", "").take(5).ifBlank { "--:--" }
 
                 val daily = json.optJSONObject("daily")
                 val maxTemp = daily?.optJSONArray("temperature_2m_max")?.optDouble(0, temp) ?: temp
@@ -184,7 +186,8 @@ object LocationWeatherHelper {
                     condition = conditionStr,
                     details = detailsStr,
                     iconResId = iconRes,
-                    cityName = cityName
+                    cityName = cityName,
+                    localTime = localTime
                 )
             }
         } catch (e: Exception) {
