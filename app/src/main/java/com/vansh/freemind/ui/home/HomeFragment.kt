@@ -22,6 +22,8 @@ import com.vansh.freemind.FreeMindApp
 import com.vansh.freemind.data.model.ConversationState
 import com.vansh.freemind.databinding.FragmentHomeBinding
 import com.vansh.freemind.ui.memory.MemoryActivity
+import com.vansh.freemind.ui.chat.NDRGPTChatActivity
+import com.vansh.freemind.vision.camera.NDRGPTVisionActivity
 import com.vansh.freemind.util.LocationWeatherHelper
 import com.vansh.freemind.util.PermissionHelper
 import android.content.res.ColorStateList
@@ -100,6 +102,22 @@ class HomeFragment : Fragment() {
 
         binding.btnConversationLanguageQuick.setOnClickListener {
             showLanguageDialog()
+        }
+
+        binding.btnChatQuick.setOnClickListener {
+            startActivity(Intent(requireContext(), NDRGPTChatActivity::class.java))
+        }
+
+        binding.btnVisionQuick.setOnClickListener {
+            startActivity(Intent(requireContext(), NDRGPTVisionActivity::class.java))
+        }
+
+        binding.btnVrQuick.setOnClickListener {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setTitle("NDRGPT VR Mode")
+                .setMessage("Virtual Reality is an upcoming NDRGPT feature. Camera-based immersive VR development is planned for a future update.")
+                .setPositiveButton("Got it", null)
+                .show()
         }
 
         // Weather Card Click -> Refresh or Request Permission
@@ -277,8 +295,8 @@ class HomeFragment : Fragment() {
             val weather = LocationWeatherHelper.fetchWeather(requireContext())
             if (_binding != null && weather != null) {
                 binding.tvTemperature.text = weather.temperature
-                binding.tvWeatherCondition.text = weather.condition
-                binding.tvWeatherDetails.text = weather.details
+                binding.tvWeatherCondition.text = "Live Weather • ${weather.cityName}"
+                binding.tvWeatherDetails.text = "Local time • ${weather.localTime}"
                 binding.ivWeatherIcon.setImageResource(weather.iconResId)
                 // Keep FreeMind's context aligned with the city shown on Home.
                 preferences.userLocation = weather.cityName
@@ -290,7 +308,7 @@ class HomeFragment : Fragment() {
 
     private fun updateHomeHeaderAndVoiceStatus() {
         if (_binding == null) return
-        val userName = preferences.userName.ifBlank { "Vansh" }
+        val userName = preferences.userName.ifBlank { "Nayandeep Roy" }
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         val timeGreeting = when (hour) {
             in 4..11 -> "Good morning"
@@ -356,7 +374,7 @@ class HomeFragment : Fragment() {
                     }.collect { status ->
                         if (!status.isOn) {
                             setOrbState("idle")
-                            binding.tvListeningStatus.text = "FreeMind AI OFF • TAP TO START"
+                            binding.tvListeningStatus.text = "NDRGPT OFF • TAP TO START"
                             binding.tvListeningStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_subtle))
                             binding.tvHoldHint.text = "Tap mic or orb to power on"
                             binding.tvHoldHint.visibility = View.VISIBLE
@@ -374,7 +392,7 @@ class HomeFragment : Fragment() {
                             )
                         } else if (status.isStandby) {
                             setOrbState("idle")
-                            binding.tvListeningStatus.text = "STANDBY • SAY 'HEY FreeMind AI'"
+                            binding.tvListeningStatus.text = "STANDBY • SAY 'HEY NDRGPT'"
                             binding.tvListeningStatus.setTextColor(Color.parseColor("#3B82F6"))
                             binding.tvHoldHint.text = "Listening for wake word • Hold mic to power off"
                             binding.tvHoldHint.visibility = View.VISIBLE
