@@ -14,8 +14,8 @@ val releaseStorePassword = configuredValue("FREEMIND_RELEASE_STORE_PASSWORD")
 val releaseKeyAlias = configuredValue("FREEMIND_RELEASE_KEY_ALIAS")
 val releaseKeyPassword = configuredValue("FREEMIND_RELEASE_KEY_PASSWORD")
 val releaseCertSha256 = configuredValue("FREEMIND_RELEASE_CERT_SHA256")?.replace(":", "")?.uppercase().orEmpty()
-val developerName = configuredValue("FREEMIND_DEVELOPER_NAME")?.ifBlank { null } ?: "Vansh Thakur"
-val copyrightOwner = configuredValue("FREEMIND_COPYRIGHT_OWNER")?.ifBlank { null } ?: "Vansh Thakur"
+val developerName = configuredValue("FREEMIND_DEVELOPER_NAME")?.ifBlank { null } ?: "Nayandeep Roy"
+val copyrightOwner = configuredValue("FREEMIND_COPYRIGHT_OWNER")?.ifBlank { null } ?: "Nayandeep Roy"
 val verificationEndpoint = configuredValue("FREEMIND_VERIFICATION_ENDPOINT").orEmpty()
 val releaseSigningReady = listOf(releaseStorePath, releaseStorePassword, releaseKeyAlias, releaseKeyPassword).all { !it.isNullOrBlank() }
 
