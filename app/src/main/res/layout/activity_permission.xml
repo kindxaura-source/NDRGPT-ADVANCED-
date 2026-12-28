@@ -72,11 +72,15 @@
                 android:padding="22dp"
                 android:layout_marginBottom="24dp">
 
-                <ImageView
-                    android:layout_width="140dp"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="48dp"
-                    android:src="@drawable/ic_freemind_logo"
-                    android:scaleType="fitCenter"
+                    android:text="NDRGPT"
+                    android:textColor="#3976E8"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:fontFamily="sans-serif-medium"
                     android:contentDescription="NDRGPT" />
 
                 <TextView
