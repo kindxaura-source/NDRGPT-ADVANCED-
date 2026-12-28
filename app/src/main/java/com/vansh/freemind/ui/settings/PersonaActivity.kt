@@ -58,7 +58,7 @@ class PersonaActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = updatePersonaPreview()
             override fun afterTextChanged(s: Editable?) = Unit
         })
-        binding.cardPersonaFreeMind.setOnClickListener {
+        binding.cardPersonaNDRGPT.setOnClickListener {
             selectPersona(GeminiConstants.PERSONALITY_ASSISTANT, updateVoiceDefault = true)
         }
 
@@ -82,7 +82,7 @@ class PersonaActivity : AppCompatActivity() {
     private fun selectPersona(personaKey: String, updateVoiceDefault: Boolean) {
         currentSelectedPersona = personaKey
 
-        binding.rbSelectFreeMind.isChecked = (personaKey == GeminiConstants.PERSONALITY_ASSISTANT)
+        binding.rbSelectNDRGPT.isChecked = (personaKey == GeminiConstants.PERSONALITY_ASSISTANT)
         binding.rbSelectGirlfriend.isChecked = (personaKey == GeminiConstants.PERSONALITY_GIRLFRIEND)
         binding.rbSelectBoyfriend.isChecked = (personaKey == GeminiConstants.PERSONALITY_BOYFRIEND)
         binding.rbSelectPrime.isChecked = (personaKey == GeminiConstants.PERSONALITY_FREEMIND_PRIME)
