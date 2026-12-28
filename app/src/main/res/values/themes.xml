@@ -17,40 +17,40 @@
 
     <!-- 1. LIGHT THEME - LIQUID PEARL GLASS EDITION -->
     <style name="Theme.FreeMind.Light" parent="Theme.Material3.Light.NoActionBar">
-        <item name="android:statusBarColor">#EEF2F9</item>
+        <item name="android:statusBarColor">#FFF0ED</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">#EEF2F9</item>
-        <item name="android:windowBackground">#EEF2F9</item>
-        <item name="colorPrimary">#2F6BFF</item>
+        <item name="android:navigationBarColor">#FFF0ED</item>
+        <item name="android:windowBackground">#FFF0ED</item>
+        <item name="colorPrimary">#F26B45</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSurface">#B8FFFFFF</item>
-        <item name="colorOnSurface">#0F172A</item>
+        <item name="colorSurface">#D9FFFFFF</item>
+        <item name="colorOnSurface">#2C1D27</item>
 
-        <item name="themeBg">#EEF2F9</item>
-        <item name="themeSurface">#B8FFFFFF</item>
-        <item name="themeCardBg">#B8FFFFFF</item>
-        <item name="themeCardBorder">#CBD5E1</item>
+        <item name="themeBg">#FFF0ED</item>
+        <item name="themeSurface">#D9FFFFFF</item>
+        <item name="themeCardBg">#D9FFFFFF</item>
+        <item name="themeCardBorder">#D9C4C0</item>
         <item name="themeCardGlassStart">#F0FFFFFF</item>
-        <item name="themeCardGlassEnd">#A6FFFFFF</item>
-        <item name="themeDockBg">#CCFFFFFF</item>
+        <item name="themeCardGlassEnd">#C8FFFFFF</item>
+        <item name="themeDockBg">#E8FFFFFF</item>
         <item name="themeDockGlassStart">#FAFFFFFF</item>
-        <item name="themeDockGlassEnd">#B8FFFFFF</item>
-        <item name="themeDockBorder">#CBD5E1</item>
+        <item name="themeDockGlassEnd">#D9FFFFFF</item>
+        <item name="themeDockBorder">#D9C4C0</item>
         <item name="themeGlassSpecular">#FFFFFF</item>
         <item name="themeChipBg">#66FFFFFF</item>
-        <item name="themeInputBg">#B8FFFFFF</item>
+        <item name="themeInputBg">#D9FFFFFF</item>
         <item name="themeGlowBlob1">@drawable/bg_liquid_glow_light_1</item>
         <item name="themeGlowBlob2">@drawable/bg_liquid_glow_light_2</item>
         <item name="themeGlowBlob3">@drawable/bg_liquid_glow_light_3</item>
 
-        <item name="themeTextPrimary">#0F172A</item>
-        <item name="themeTextSecondary">#475569</item>
-        <item name="themeTextMuted">#64748B</item>
-        <item name="themeAccent1">#2F6BFF</item>
-        <item name="themeAccent2">#8B5CF6</item>
-        <item name="themeAccent3">#06B6D4</item>
-        <item name="themeAccent">#2F6BFF</item>
-        <item name="themeAccentLight">#E0E7FF</item>
+        <item name="themeTextPrimary">#2C1D27</item>
+        <item name="themeTextSecondary">#745D69</item>
+        <item name="themeTextMuted">#927987</item>
+        <item name="themeAccent1">#F26B45</item>
+        <item name="themeAccent2">#B56AA5</item>
+        <item name="themeAccent3">#3D83D8</item>
+        <item name="themeAccent">#F26B45</item>
+        <item name="themeAccentLight">#FFE0D8</item>
     </style>
 
     <!-- 2. DARK THEME - LIQUID OBSIDIAN GLASS EDITION -->
