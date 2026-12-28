@@ -66,19 +66,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
+        <TextView
             android:id="@+id/ivHeaderFreeMindLogo"
-            android:layout_width="110dp"
+            android:layout_width="wrap_content"
             android:layout_height="34dp"
-            android:src="@drawable/ic_freemind_logo"
-            android:scaleType="fitCenter"
-            android:contentDescription="FreeMind Logo" />
+            android:text="NDRGPT"
+            android:textColor="#3976E8"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:contentDescription="NDRGPT" />
 
         <TextView
             android:id="@+id/tvGreeting"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Welcome, Vansh"
+            android:text="Good afternoon, Nayandeep Roy"
             android:textColor="?attr/themeTextPrimary"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -253,246 +257,105 @@
         android:id="@+id/layoutActionGrid"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:layout_marginBottom="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- 1. Screen Share -->
-        <LinearLayout
-            android:id="@+id/btnScreenShareQuick"
-            android:layout_width="0dp"
-            android:layout_height="66dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_freemind_action_card"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="10dp"
-            android:paddingEnd="6dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="Start or stop screen sharing">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_screen_share"
-                app:tint="?attr/themeAccent"
-                android:layout_marginEnd="8dp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Screen"
-                    android:textColor="?attr/themeTextPrimary"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif-medium"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/tvQuickScreenShareStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Share"
-                    android:textColor="?attr/themeTextMuted"
-                    android:textSize="10sp"
-                    android:fontFamily="sans-serif"
-                    android:includeFontPadding="false"
-                    android:layout_marginTop="2dp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- 2. Saved Memories -->
-        <LinearLayout
-            android:id="@+id/btnSavedMemories"
-            android:layout_width="0dp"
-            android:layout_height="66dp"
-            android:layout_weight="1"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_freemind_action_card"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="10dp"
-            android:paddingEnd="6dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_stack_memory"
-                app:tint="?attr/themeAccent"
-                android:layout_marginEnd="6dp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Memories"
-                    android:textColor="?attr/themeTextPrimary"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif-medium"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Recall Core"
-                    android:textColor="?attr/themeTextMuted"
-                    android:textSize="10sp"
-                    android:fontFamily="sans-serif"
-                    android:includeFontPadding="false"
-                    android:layout_marginTop="2dp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- 3. Conversation Language -->
-        <LinearLayout
-            android:id="@+id/btnConversationLanguageQuick"
-            android:layout_width="0dp"
-            android:layout_height="66dp"
-            android:layout_weight="1"
-            android:layout_marginStart="6dp"
-            android:background="@drawable/bg_freemind_action_card"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="10dp"
-            android:paddingEnd="6dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_settings_language"
-                app:tint="?attr/themeAccent"
-                android:layout_marginEnd="6dp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Language"
-                    android:textColor="?attr/themeTextPrimary"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif-medium"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/tvQuickLanguageStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Auto"
-                    android:textColor="?attr/themeTextMuted"
-                    android:textSize="10sp"
-                    android:fontFamily="sans-serif"
-                    android:singleLine="true"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    android:includeFontPadding="false"
-                    android:layout_marginTop="2dp" />
-            </LinearLayout>
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <!-- Prominent Actionable Error Card Overlay (Floats Upon Orb) -->
-    <LinearLayout
-        android:id="@+id/cardLiveError"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@drawable/bg_freemind_error_card"
-        android:padding="20dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:elevation="32dp"
-        android:translationZ="32dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:visibility="gone"
-        app:layout_constraintTop_toTopOf="@id/orbContainer"
-        app:layout_constraintBottom_toBottomOf="@id/orbContainer"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:orientation="horizontal">
 
-            <ImageView
-                android:id="@+id/ivLiveErrorIcon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_warning"
-                app:tint="#EF4444" />
-
-            <TextView
-                android:id="@+id/tvLiveErrorTitle"
+            <LinearLayout
+                android:id="@+id/btnScreenShareQuick"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="68dp"
                 android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:text="API KEY ERROR"
-                android:textColor="#EF4444"
-                android:textSize="14sp"
-                android:letterSpacing="0.08"
-                android:fontFamily="sans-serif-medium"
-                android:textStyle="bold" />
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_freemind_action_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="8dp"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_screen_share" app:tint="?attr/themeAccent" android:layout_marginEnd="6dp"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Screen" android:textColor="?attr/themeTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvQuickScreenShareStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Share screen" android:textColor="?attr/themeTextMuted" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
 
-            <ImageButton
-                android:id="@+id/btnDismissLiveError"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_close"
-                app:tint="?attr/themeTextMuted"
-                android:contentDescription="Dismiss" />
+            <LinearLayout
+                android:id="@+id/btnSavedMemories"
+                android:layout_width="0dp"
+                android:layout_height="68dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_freemind_action_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="8dp"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_stack_memory" app:tint="?attr/themeAccent" android:layout_marginEnd="6dp"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Memories" android:textColor="?attr/themeTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Recall Core" android:textColor="?attr/themeTextMuted" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnConversationLanguageQuick"
+                android:layout_width="0dp"
+                android:layout_height="68dp"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/bg_freemind_action_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="8dp"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_settings_language" app:tint="?attr/themeAccent" android:layout_marginEnd="6dp"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Language" android:textColor="?attr/themeTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvQuickLanguageStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bengali" android:textColor="?attr/themeTextMuted" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvLiveErrorMessage"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Google rejected the API key: 400 Bad Request. Please update your API key in Settings."
-            android:textColor="?attr/themeTextPrimary"
-            android:textSize="13sp"
-            android:lineSpacingExtra="3dp" />
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
 
-        <Button
-            android:id="@+id/btnFixLiveError"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_marginTop="14dp"
-            android:paddingHorizontal="20dp"
-            android:text="OPEN API SETTINGS"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_freemind_pill_button"
-            app:backgroundTint="@null"
-            android:textColor="#FFFFFF" />
+            <LinearLayout android:id="@+id/btnChatQuick" android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1" android:layout_marginEnd="5dp" android:background="@drawable/bg_freemind_action_card" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="8dp" android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_chat" app:tint="?attr/themeAccent" android:layout_marginEnd="6dp"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chat" android:textColor="?attr/themeTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NDRGPT Chat" android:textColor="?attr/themeTextMuted" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btnVisionQuick" android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1" android:layout_marginHorizontal="5dp" android:background="@drawable/bg_freemind_action_card" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="8dp" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="22dp" android:layout_height="22dp" android:text="◉" android:textColor="?attr/themeAccent" android:textSize="23sp" android:gravity="center" android:layout_marginEnd="6dp"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vision" android:textColor="?attr/themeTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="See &amp; Analyze" android:textColor="?attr/themeTextMuted" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btnVrQuick" android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1" android:layout_marginStart="5dp" android:background="@drawable/bg_freemind_action_card" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="8dp" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="22dp" android:layout_height="22dp" android:text="▣" android:textColor="?attr/themeAccent" android:textSize="21sp" android:gravity="center" android:layout_marginEnd="6dp"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VR Mode" android:textColor="?attr/themeTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Virtual Reality" android:textColor="?attr/themeTextMuted" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
