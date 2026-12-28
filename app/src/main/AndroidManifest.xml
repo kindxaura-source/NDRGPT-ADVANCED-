@@ -42,6 +42,8 @@
         android:hardwareAccelerated="true"
         android:networkSecurityConfig="@xml/network_security_config">
 
+        <activity android:name=".vision.camera.NDRGPTVisionActivity" android:exported="false" android:screenOrientation="portrait" />
+
         <activity
             android:name=".ui.home.MainActivity"
             android:exported="true"
