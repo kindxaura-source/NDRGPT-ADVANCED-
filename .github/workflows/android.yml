@@ -25,11 +25,11 @@ jobs:
         shell: bash
         run: |
           mkdir -p app/src/main/assets
-          curl -fL --retry 3 --connect-timeout 15 https://ndrgpt.netlify.app/ -o app/src/main/assets/NDRGPT.html
+          curl -fL --retry 3 --connect-timeout 15 https://ndrgpt.netlify.app/ -o app/src/main/assets/Ndrgpt.html
           python3 - <<'PY'
           from pathlib import Path
           import re
-          p = Path("app/src/main/assets/NDRGPT.html")
+          p = Path("app/src/main/assets/Ndrgpt.html")
           html = p.read_text(encoding="utf-8")
           if "<html" not in html.lower():
               raise SystemExit("NDRGPT site did not return an HTML document")
