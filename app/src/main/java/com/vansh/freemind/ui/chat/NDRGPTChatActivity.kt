@@ -1,6 +1,7 @@
 package com.vansh.freemind.ui.chat
 
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.view.ViewGroup
 import android.webkit.WebChromeClient
@@ -47,13 +48,11 @@ class NDRGPTChatActivity : AppCompatActivity() {
                     return assetLoader.shouldInterceptRequest(request.url)
                 }
 
-                override fun shouldOverrideUrlLoading(
-                    view: WebView?,
-                    request: WebResourceRequest?
-                ): Boolean {
-                    val url = request?.url ?: return true
-                    return url.host != "appassets.androidplatform.net" &&
-                        url.scheme != "https" && url.scheme != "http"
+                @Suppress("DEPRECATION")
+                override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+                    val uri = url?.let(Uri::parse) ?: return true
+                    return uri.host != "appassets.androidplatform.net" &&
+                        uri.scheme != "https" && uri.scheme != "http"
                 }
             }
         }
